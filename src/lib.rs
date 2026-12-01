@@ -31,6 +31,8 @@ pub use crash_report::{install_panic_hook, note as note_startup};
 pub use sync::transport::native::{CloudKitFactory, NativeApi};
 pub use sync::transport::{EventSink, TransportFactory};
 
+pub const PRODUCT_NAME: &str = "N Terminal";
+
 pub fn run_gui() -> Result<(), Box<dyn std::error::Error>> {
     run_gui_with(None)
 }
@@ -77,7 +79,7 @@ pub fn run_gui_with(
         let options = eframe::NativeOptions {
             wgpu_options: graphics.configure(eframe::NativeOptions::default().wgpu_options),
             viewport: egui::ViewportBuilder::default()
-                .with_title("DegenView")
+                .with_title(PRODUCT_NAME)
                 .with_app_id(ui::window::chrome::APP_ID)
                 // The surface is shared by every window, and eframe reads whether it may be
                 // transparent from this first one (`ui::window::corners`).
@@ -98,7 +100,7 @@ pub fn run_gui_with(
         let ready = renderer_ready.clone();
         let (store, sync) = (store.clone(), sync.clone());
         let result = eframe::run_native(
-            "DegenView",
+            PRODUCT_NAME,
             options,
             Box::new(move |creation| {
                 ready.store(true, std::sync::atomic::Ordering::Relaxed);
