@@ -78,8 +78,8 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <dict>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleLocalizations</key><array><string>en</string><string>de</string><string>es</string><string>zh-Hans</string><string>ru</string></array>
-  <key>CFBundleName</key><string>DegenView</string>
-  <key>CFBundleDisplayName</key><string>DegenView</string>
+  <key>CFBundleName</key><string>N Terminal</string>
+  <key>CFBundleDisplayName</key><string>N Terminal</string>
   <key>CFBundleIdentifier</key><string>es.nico.degenview</string>
   <key>CFBundleExecutable</key><string>DegenView</string>
   <key>CFBundleIconFile</key><string>DegenView.icns</string>
