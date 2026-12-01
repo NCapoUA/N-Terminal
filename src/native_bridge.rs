@@ -106,7 +106,7 @@ mod menu_titles {
     use crate::i18n::{tr, tr_c};
 
     /// The product name, which is not translated.
-    const APP_NAME: &str = "DegenView";
+    const APP_NAME: &str = crate::PRODUCT_NAME;
 
     /// Tags of the top-level menus (the items of the menu bar), so a menu is found without its title.
     pub const FILE: isize = 9001;
@@ -608,7 +608,8 @@ mod platform {
                 existing
             } else {
                 let item = NSMenuItem::new(mtm);
-                let menu = NSMenu::initWithTitle(mtm.alloc(), ns_string!("DegenView"));
+                let menu =
+                    NSMenu::initWithTitle(mtm.alloc(), &NSString::from_str(crate::PRODUCT_NAME));
                 item.setSubmenu(Some(&menu));
                 menubar.insertItem_atIndex(&item, 0);
                 menu
@@ -1256,11 +1257,11 @@ mod menu_title_tests {
         );
         assert_eq!(
             menu_titles::item("terminate:").as_deref(),
-            Some("Quit DegenView")
+            Some("Quit N Terminal")
         );
         assert_eq!(
             menu_titles::item("hide:").as_deref(),
-            Some("Hide DegenView")
+            Some("Hide N Terminal")
         );
         for action in ACTIONS {
             let title = menu_titles::item(action).unwrap_or_default();
@@ -1301,7 +1302,7 @@ mod menu_title_tests {
     fn the_product_name_is_a_value_and_stays_unchanged() {
         with_locale(Locale::PSEUDO, || {
             let title = menu_titles::item("terminate:").unwrap_or_default();
-            assert!(title.contains("DegenView"), "{title}");
+            assert!(title.contains(crate::PRODUCT_NAME), "{title}");
         });
     }
 }
