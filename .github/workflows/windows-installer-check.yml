@@ -98,7 +98,7 @@ jobs:
               "$dir\degenview.exe", "$dir\unins000.exe",
               "$dir\licenses\OFL-JetBrainsMono.txt", "$dir\licenses\OFL-NotoSansSymbols2.txt", "$dir\licenses\OFL-Inter.txt", "$dir\licenses\OFL-NotoSansSC.txt",
               "$dir\licenses\FONTS.md",
-              "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\DegenView.lnk")) {
+              "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\N Terminal.lnk")) {
             if (-not (Test-Path -LiteralPath $path)) { throw "missing after install: $path" }
           }
           $entry = Get-ItemProperty -LiteralPath $key
