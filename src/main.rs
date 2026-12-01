@@ -3,10 +3,18 @@
 
 fn main() {
     // Before anything else: a panic in a build with no console is otherwise invisible.
-    degenview::install_panic_hook(|message| show_error("DegenView stopped unexpectedly", message));
+    degenview::install_panic_hook(|message| {
+        show_error(
+            &format!("{} stopped unexpectedly", degenview::PRODUCT_NAME),
+            message,
+        );
+    });
     if let Err(error) = degenview::run_gui_with(icloud()) {
         degenview::note_startup(&format!("failed: {error}"));
-        show_error("DegenView failed to start", &error.to_string());
+        show_error(
+            &format!("{} failed to start", degenview::PRODUCT_NAME),
+            &error.to_string(),
+        );
         std::process::exit(1);
     }
 }
