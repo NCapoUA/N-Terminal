@@ -32,7 +32,7 @@
 ; id (`INSTALLER_APP_ID` in src/service/update/install/installed_version.rs, kept in step by a test) to keep
 ; the displayed version current after a self-update.
 AppId={{79717C79-2D1E-4206-B25A-F3E626438640}
-AppName=DegenView
+AppName=N Terminal
 AppVersion={#AppVersion}
 AppPublisher=Nico Oelgart
 AppPublisherURL=https://github.com/degenview/degenview
@@ -83,11 +83,11 @@ Source: "..\..\assets\fonts\OFL-NotoSansSC.txt"; DestDir: "{app}\licenses"; Flag
 Source: "..\..\assets\fonts\README.md"; DestDir: "{app}\licenses"; DestName: "FONTS.md"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\DegenView"; Filename: "{app}\degenview.exe"
-Name: "{autodesktop}\DegenView"; Filename: "{app}\degenview.exe"; Tasks: desktopicon
+Name: "{autoprograms}\N Terminal"; Filename: "{app}\degenview.exe"
+Name: "{autodesktop}\N Terminal"; Filename: "{app}\degenview.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\degenview.exe"; Description: "{cm:LaunchProgram,DegenView}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\degenview.exe"; Description: "{cm:LaunchProgram,N Terminal}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 ; What the self-updater leaves next to the exe. The user's data (%APPDATA%\es.nico.degenview) and
